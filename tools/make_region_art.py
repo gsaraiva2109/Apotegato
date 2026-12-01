@@ -13,7 +13,7 @@ com quatro tiles lado a lado:
 O chão (tile 0) é desenhado por baixo de todos os tiles, então barreira e porta
 precisam de fundo transparente.
 
-Campos e Rios e Litoral também ganham um `water.png` (128 x 128: quatro quadros
+Campos e Rios, Litoral e Caatinga também ganham um `water.png` (128 x 256: oito quadros
 da água animada, em coluna, na coluna do tile de parede e/ou de barreira). Os
 tiles que têm água nesse arquivo substituem os estáticos do tileset.
 
@@ -136,20 +136,21 @@ def make_tileset(region, palette):
 WATER = {
     "campos_rios": ((0x3F, 0x8F, 0xCF), (0x2A, 0x6A, 0xA8), (1, 2)),
     "litoral": ((0x4F, 0xA3, 0xD8), (0x2F, 0x78, 0xB5), (1,)),
+    "caatinga": ((0x5A, 0x9E, 0xB4), (0x37, 0x74, 0x8C), (2,)),
 }
-WATER_FRAMES = 4
+WATER_FRAMES = 8
 
 
 def water_frame(base, foam, frame):
     """Um quadro de água: cor lisa com riscos claros que correm para a direita.
 
-    Os riscos se repetem a cada 16 px e andam 8 px por quadro, então a animação
-    fecha em 4 quadros e emenda com os tiles vizinhos.
+    Os riscos se repetem a cada 16 px e andam 2 px por quadro, então a animação
+    fecha em 8 quadros e emenda com os tiles vizinhos.
     """
     tile = Image.new("RGBA", (TILE, TILE), base + (255,))
     d = ImageDraw.Draw(tile)
     for row, y in enumerate((5, 15, 25)):
-        shift = frame * 8 + row * 5
+        shift = frame * 2 + row * 5
         for x0 in range(-16, TILE + 16, 16):
             x = x0 + shift % 16
             d.line([(x, y), (x + 6, y)], fill=foam + (255,))
