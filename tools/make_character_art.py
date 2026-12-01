@@ -11,6 +11,7 @@ Para trocar, basta sobrescrever os PNGs com as mesmas dimensões; a cabana não
 precisa mudar.
 """
 
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -64,10 +65,22 @@ def make_patient():
     return img
 
 
+CONDITIONS_FILE = Path(__file__).resolve().parent.parent / "data" / "atendimentos.json"
+
+
+def conditions() -> list[str]:
+    """Ids das condições de atendimento: a cabana carrega patient_<id>.png para cada uma."""
+    with CONDITIONS_FILE.open(encoding="utf-8") as file:
+        return sorted(json.load(file)["conditions"])
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     make_apothecary().save(OUT_DIR / "apothecary_placeholder.png")
-    make_patient().save(OUT_DIR / "patient_placeholder.png")
+    patient = make_patient()
+    patient.save(OUT_DIR / "patient_placeholder.png")
+    for condition in conditions():
+        patient.save(OUT_DIR / f"patient_{condition}.png")
 
 
 if __name__ == "__main__":
