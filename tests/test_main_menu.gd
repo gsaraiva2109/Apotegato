@@ -109,18 +109,14 @@ func test_buttons_work_with_the_mouse() -> void:
 		assert_ne(button.focus_mode, Control.FOCUS_NONE)
 
 
-func test_new_game_opens_the_cabin_with_a_clean_state() -> void:
+func test_new_game_opens_the_intro_cutscene_with_a_clean_state() -> void:
 	GameState.backpack.add("mel")
 	GameState.stock.store("sardinha")
 	_button("NewGameButton").pressed.emit()
 	await wait_process_frames(2)
-	assert_true(get_tree().current_scene is Cabin)
+	assert_true(get_tree().current_scene is IntroCutscene)
 	assert_true(GameState.backpack.is_empty())
 	assert_true(GameState.stock.is_empty())
-	assert_true(
-		(get_tree().current_scene as Cabin).is_in_dialogue(),
-		"Novo jogo começa com a conversa introdutória"
-	)
 	get_tree().current_scene.queue_free()
 
 
