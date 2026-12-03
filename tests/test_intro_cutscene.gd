@@ -99,3 +99,14 @@ func test_opens_the_cabin_when_it_ends() -> void:
 	if cabin != null:
 		assert_true(cabin.is_in_dialogue(), "Novo jogo segue com a conversa introdutória")
 		cabin.queue_free()
+
+
+func test_plays_the_intro_music_on_the_music_bus() -> void:
+	var cutscene := _open()
+	var music := cutscene.get_node("Music") as AudioStreamPlayer
+	assert_eq(music.bus, &"Music")
+	assert_not_null(music.stream)
+	assert_true(music.playing)
+	cutscene.elapsed = 1.0
+	cutscene.finish()
+	assert_false(music.playing)
