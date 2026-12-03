@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/intro/portal.png" id="4_portal"]
 [ext_resource type="Texture2D" path="res://assets/art/intro/alert.png" id="5_alert"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/mingau_placeholder.png" id="6_cat"]
+[ext_resource type="AudioStream" path="res://assets/audio/intro/intro_music.ogg" id="7_music"]
 
 [sub_resource type="Gradient" id="Gradient_glow"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -31,6 +32,10 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_cutscene")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_music")
+bus = &"Music"
 
 [node name="Black" type="ColorRect" parent="."]
 layout_mode = 1

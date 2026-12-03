@@ -44,6 +44,7 @@ var _done := false
 @onready var _flash: ColorRect = $Flash
 @onready var _fade: ColorRect = $Fade
 @onready var _hint: Label = $Hint
+@onready var _music: AudioStreamPlayer = $Music
 
 
 func _ready() -> void:
@@ -52,6 +53,10 @@ func _ready() -> void:
 	InputSettings.bindings_changed.connect(_refresh_hint)
 	InputSettings.device_changed.connect(_refresh_hint)
 	_apply(0.0)
+	# A música da abertura toma o lugar da do menu, no mesmo barramento (volume e
+	# mudo das opções valem).
+	Music.stop()
+	_music.play()
 
 
 func _process(delta: float) -> void:
@@ -86,6 +91,7 @@ func finish() -> void:
 	if _done:
 		return
 	_done = true
+	_music.stop()
 	finished.emit()
 	if change_scene_on_finish:
 		get_tree().change_scene_to_file(next_scene_path)
