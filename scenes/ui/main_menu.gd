@@ -70,7 +70,7 @@ func is_credits_open() -> bool:
 
 func _on_new_game_pressed() -> void:
 	GameState.new_game()
-	get_tree().change_scene_to_file(ScenePaths.CABIN)
+	get_tree().change_scene_to_file(ScenePaths.INTRO)
 
 
 func _on_load_pressed() -> void:
